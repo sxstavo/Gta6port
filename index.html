@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#201d2b"><title>Grand Theft GTA</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#201e2b;color:#fff;font-family:Arial,Helvetica,sans-serif}
+#app{position:fixed;inset:0;background:#201e2b}.scene{position:absolute;inset:0;display:none;background-position:center;background-size:cover;background-repeat:no-repeat}.scene.on{display:block}
+#intro{background:#171522}#intro img{width:100%;height:100%;object-fit:cover}
+#nav{background-image:url('assets/ref_24.jpg')}
+#legal1{background-image:url('assets/ref_40.jpg')}#legal2{background-image:url('assets/ref_44.jpg')}
+#loading{background:#171522}#loading img{width:100%;height:100%;object-fit:cover;opacity:.7}
+#game{background:#171522}#gamebg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.75)}
+#rockstar{background-image:url('assets/ref_76.jpg')}
+#reveal img{width:100%;height:100%;object-fit:cover;display:block}
+.tap{position:absolute;inset:0;z-index:3;background:transparent;border:0}
+.navhot{position:absolute;left:35%;top:38%;width:30%;height:26%;z-index:4;border:0;background:transparent}
+.hud{position:absolute;inset:0;pointer-events:none;z-index:2;font-size:10px;color:#e8e7ee;text-shadow:0 1px 3px #000}
+.key{position:absolute;top:12px;border:1px solid #aaa9b8;border-radius:3px;padding:3px 7px;background:#15141d99;font-size:9px}
+.lt{left:12px}.rt{right:12px}
+.dpad{position:absolute;left:14px;bottom:16px;display:grid;grid-template-columns:26px 26px 26px;grid-template-rows:26px 26px 26px;gap:2px}
+.dpad i,.buttons i{font-style:normal;border:1px solid #aaa9b8;border-radius:4px;background:#171622aa;display:grid;place-items:center}
+.dpad i:nth-child(1){grid-column:2}.dpad i:nth-child(2){grid-row:2;grid-column:1}.dpad i:nth-child(3){grid-row:2;grid-column:2}.dpad i:nth-child(4){grid-row:2;grid-column:3}.dpad i:nth-child(5){grid-row:3;grid-column:2}
+.stick{position:absolute;left:17px;bottom:13px;transform:translateY(0);width:43px;height:43px;border:1px solid #9997a5;border-radius:50%;background:#161520b8;display:grid;place-items:center;font-size:8px}
+.buttons{position:absolute;right:14px;bottom:20px;display:grid;grid-template-columns:25px 25px 25px;grid-template-rows:25px 25px 25px;gap:3px}
+.buttons i{border-radius:50%;font-weight:bold}.buttons i:nth-child(1){grid-column:2}.buttons i:nth-child(2){grid-row:2;grid-column:1}.buttons i:nth-child(3){grid-row:2;grid-column:3}.buttons i:nth-child(4){grid-row:3;grid-column:2}
+.rightstick{position:absolute;right:17px;bottom:13px;width:43px;height:43px;border:1px solid #9997a5;border-radius:50%;background:#161520b8;display:grid;place-items:center;font-size:8px}
+.storytitle{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:clamp(22px,4vw,36px);font-weight:900;letter-spacing:2px;line-height:1.1;text-shadow:0 2px 5px #000}
+@media(orientation:portrait){.scene{background-size:cover}#rotate{display:none}}
+</style></head><body><main id="app">
+<section id="intro" class="scene on"><img id="introimg" src="assets/ref_0.jpg" alt=""><button class="tap" aria-label="Skip intro"></button></section>
+<section id="nav" class="scene"><button class="tap" aria-label="Continue"></button></section>
+<section id="legal1" class="scene"><button class="tap" aria-label="Next"></button></section>
+<section id="legal2" class="scene"><button class="tap" aria-label="Next"></button></section>
+<section id="loading" class="scene"><img src="assets/ref_52.jpg" alt=""></section>
+<section id="game" class="scene"><div id="gamebg"></div><div class="hud">
+<span class="key lt">LT</span><span class="key" style="left:12px;top:31px">LB</span><span class="key rt">RT</span><span class="key" style="right:12px;top:31px">RB</span>
+<div class="dpad"><i>▲</i><i>◀</i><i>●</i><i>▶</i><i>▼</i></div><div class="stick">LS</div>
+<div class="buttons"><i>Y</i><i>X</i><i>B</i><i>A</i></div><div class="rightstick">RS</div>
+</div><button class="tap" aria-label="Continue cinematic"></button></section>
+<section id="rockstar" class="scene"><button class="tap" aria-label="Continue"></button></section>
+<section id="reveal" class="scene"><img src="assets/public-humiliation.jpeg" alt="Public Humiliation"></section>
+<div id="rotate" style="display:none"></div>
+</main>
+<script>
+const ids=['intro','nav','legal1','legal2','loading','game','rockstar','reveal'];let idx=0,timer;
+function show(n){clearTimeout(timer);idx=ids.indexOf(n);ids.forEach(id=>document.getElementById(id).classList.toggle('on',id===n));if(n==='rockstar')timer=setTimeout(()=>show('reveal'),6500);}
+const introFrames=['assets/ref_0.jpg','assets/ref_4.jpg','assets/ref_8.jpg','assets/ref_12.jpg','assets/ref_16.jpg','assets/ref_20.jpg'];let fi=0;
+function introStep(){if(idx!==0)return;fi++;if(fi<introFrames.length){document.getElementById('introimg').src=introFrames[fi];timer=setTimeout(introStep,1550)}else show('nav')}
+timer=setTimeout(introStep,1550);
+document.querySelector('#intro .tap').onclick=()=>show('nav');
+document.querySelector('#nav .tap').onclick=()=>show('legal1');
+document.querySelector('#legal1 .tap').onclick=()=>show('legal2');
+document.querySelector('#legal2 .tap').onclick=()=>show('loading');
+timer=setTimeout(()=>{if(idx===4)show('game')},3200);
+document.querySelector('#loading .tap')?.addEventListener('click',()=>show('game'));
+const gameplay=['assets/ref_64.jpg','assets/ref_68.jpg','assets/ref_72.jpg'];let gi=0;
+function gameLoop(){if(idx!==5)return;document.getElementById('gamebg').style.backgroundImage=`url('${gameplay[gi%gameplay.length]}')`;gi++;timer=setTimeout(gameLoop,2600)}
+document.querySelector('#game .tap').onclick=()=>show('rockstar');
+document.querySelector('#rockstar .tap').onclick=()=>show('reveal');
+const gameObserver=new MutationObserver(()=>{if(idx===5)gameLoop()});gameObserver.observe(document.getElementById('game'),{attributes:true,attributeFilter:['class']});
+
+// Public humiliation stays full-screen until the visitor closes or reloads the page.
+</script></body></html>
